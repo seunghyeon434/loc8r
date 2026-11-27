@@ -18,7 +18,7 @@ export class LocationDetailsComponent implements OnInit {
     reviewText: ''
   }
 
-  public googleAPIKey: string = 'AIzaSyBi-9eU8n-9pEbMP08nDmlbu9WPs4jDtBU'
+  public googleAPIKey: string = '[censored]'
 
   constructor(private loc8rDataService: Loc8rDataService) { }
 
