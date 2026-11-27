@@ -2,6 +2,14 @@ const express = require('express');
 const router = express.Router();
 const ctrlLocations = require('../controllers/locations');
 const ctrlReviews = require('../controllers/reviews');
+const cors = require('cors');
+
+router.use(cors({
+  origin: [
+    'http://localhost:3000',
+    'http://localhost:4200'
+  ]
+}));
 
 // locations
 router
