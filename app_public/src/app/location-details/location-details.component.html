@@ -37,8 +37,13 @@
 <div class="row">
   <div class="col-12">
     <div class="card card-primary review-card">
-      <div class="card-block">
-        <button (click)="formVisible=true" class="btn btn-primary float-end">Add review</button>
+      <div class="card-block" [ngSwitch]="isLoggedIn()">
+        <button (click)="formVisible=true"
+          class="btn btn-primary float-end"
+          *ngSwitchCase="true">Add review</button>
+        <a routerLink="/login"
+          class="btn btn-primary float-end"
+          *ngSwitchDefault>Log in to add review</a>
         <h2 class="card-title">Customer reviews</h2>
         <div *ngFor="let review of location.reviews | mostRecentFirst" class="row review">
            <div class="col-12 no-gutters review-header">

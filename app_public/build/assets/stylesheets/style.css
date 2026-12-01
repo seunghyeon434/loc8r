@@ -13,6 +13,12 @@ legend {
   border-color: #911821;
 }
 
+.navbar .navbar-menu {
+  color: #ffffff;
+  visibility: visible;
+  display: block;
+}
+
 .navbar-light .navbar-brand {
   font-family: 'Lobster', cursive;
   color: #fff;

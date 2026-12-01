@@ -1,12 +1,12 @@
 import { Component, OnInit, Input } from '@angular/core';
-//import { Location } from '../home-list/home-list.component';
-import { Location, Review } from '../location';
 import { Loc8rDataService } from '../loc8r-data.service';
+import { Location, Review } from '../location';
+import { AuthenticationService } from '../authentication.service';
 
 @Component({
   selector: 'app-location-details',
   templateUrl: './location-details.component.html',
-  styleUrl: './location-details.component.css'
+  styleUrls: ['./location-details.component.css']
 })
 export class LocationDetailsComponent implements OnInit {
 
@@ -18,10 +18,12 @@ export class LocationDetailsComponent implements OnInit {
     reviewText: ''
   }
 
-  public googleAPIKey: string = '[censored]'
+  constructor(
+    private loc8rDataService: Loc8rDataService,
+    private authenticationService: AuthenticationService) { }
 
-  constructor(private loc8rDataService: Loc8rDataService) { }
-
+  public googleAPIKey: string = 'censored'
+  
   public formVisible: boolean = false;
 
   ngOnInit(): void {
@@ -42,6 +44,15 @@ export class LocationDetailsComponent implements OnInit {
     this.newReview.author = '';
     this.newReview.rating = 5;
     this.newReview.reviewText = '';
+  }
+
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
+  }
+
+  public getUsername(): string {
+    const { name } = this.authenticationService.getCurrentUser();
+    return name ? name : 'Guest';
   }
 
   public onReviewSubmit(): void {

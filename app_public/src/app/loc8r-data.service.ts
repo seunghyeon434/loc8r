@@ -1,12 +1,15 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-//import { Location } from './home-list/home-list.component';
 import { Location, Review } from './location';
-import { environment } from '../environments/environment';
+import { User } from './user';
+import { AuthResponse } from './authresponse';
 import { firstValueFrom } from 'rxjs';
 import { lastValueFrom } from 'rxjs';
+import { environment } from '../environments/environment';
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root'
+})
 
 export class Loc8rDataService {
   constructor(private http: HttpClient) { }
@@ -38,6 +41,20 @@ export class Loc8rDataService {
       .post(url, formData)
       .toPromise()
       .then(response => response as any)
+      .catch(this.handleError);
+  }
+
+  public login(user: User): Promise<AuthResponse> {
+    return this.makeAuthApiCall('login', user);
+  }
+
+  public register(user: User): Promise<AuthResponse> {
+    return this.makeAuthApiCall('register', user);
+  }
+
+  private makeAuthApiCall(urlPath: string, user: User): Promise<AuthResponse> {
+    const url: string = `${this.apiBaseUrl}/${urlPath}`;
+    return lastValueFrom(this.http.post<AuthResponse>(url, user))
       .catch(this.handleError);
   }
 }
