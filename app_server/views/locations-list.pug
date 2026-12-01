@@ -8,12 +8,14 @@ block content
     .row 
         .col-12.col-md-8
             .error= message
-
             app-home-list
+                .card
+                  .card-block
                 
         .col-12.col-md-4 
             p.lead= sidebar
 
     block scripts
-        scripts(src='/build/main.73be75f002729022.js')
+        scripts(src='/build/runtime.e4985b6c090739db.js')
         scripts(src='/build/polyfills.05600847d04151be.js')
+        scripts(src='/build/main.73be75f002729022.js')
