@@ -45,9 +45,12 @@ app.use('/users', usersRouter);
 //  res.sendFile(path.join(__dirname, 'app_public', 'build', 'index.html'));
 // });
 
-app.get(/(\/about)|(\/location\/[a-z0-9]{24})/, function(req, res, next) {
-  res.sendFile(path.join(__dirname, 'app_public', 'build', 'index.html'));
-});
+app.get(
+  ['/about', '/location/:locationId', '/login', '/register'],
+  (req, res) => {
+    res.sendFile(path.join(__dirname, 'app_public', 'build', 'index.html'));
+  }
+);
 
 // error handlers
 // Catch unauthorised errors
