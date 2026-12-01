@@ -22,7 +22,7 @@ export class LocationDetailsComponent implements OnInit {
     private loc8rDataService: Loc8rDataService,
     private authenticationService: AuthenticationService) { }
 
-  public googleAPIKey: string = 'AIzaSyCjrew-ozVnNkr5Ih9iILWrv3jqDkTDlkA'
+  public googleAPIKey: string = 'AIzaSyD6VdDVKAhTjMMfF21pjAGyNb3yaHMyJ_I'
   
   public formVisible: boolean = false;
 
