@@ -2,6 +2,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import { Loc8rDataService } from '../loc8r-data.service';
 import { Location, Review } from '../location';
 import { AuthenticationService } from '../authentication.service';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-location-details',
@@ -22,7 +23,7 @@ export class LocationDetailsComponent implements OnInit {
     private loc8rDataService: Loc8rDataService,
     private authenticationService: AuthenticationService) { }
 
-  public googleAPIKey: string = 'censored'
+  public mapEndpoint = `${environment.apiBaseUrl}/map`;
   
   public formVisible: boolean = false;
 
