@@ -4,19 +4,12 @@ const User = mongoose.model('User');
 
 const getAuthor = async (req) => {
   if (!req.auth?.email) {
-    return res.status(404).json({"message": "User not found"});
+    return null;
   }
 
   const user = await User.findOne({ email: req.auth.email })
     .select('name')
-    .exec((err, user) => {
-      if(!user){
-        return res.status(404).json({"message": "User not found"});
-      } else if(err) {
-          console.log(err);
-          return res.status(404).json(err);
-      }
-    });
+    .exec();
 
   return user;
 };
