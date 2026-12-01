@@ -1,18 +1,22 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Injectable, Inject } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Location, Review } from './location';
 import { User } from './user';
 import { AuthResponse } from './authresponse';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, last } from 'rxjs';
 import { lastValueFrom } from 'rxjs';
 import { environment } from '../environments/environment';
+import { BROWSER_STORAGE } from './storage';
 
 @Injectable({
   providedIn: 'root'
 })
 
 export class Loc8rDataService {
-  constructor(private http: HttpClient) { }
+  constructor(
+    private http: HttpClient,
+    @Inject(BROWSER_STORAGE) private storage: Storage
+  ) { }
   //private apiBaseUrl = 'http://localhost:3000/api';
   private apiBaseUrl = environment.apiBaseUrl;
 
@@ -34,13 +38,14 @@ export class Loc8rDataService {
       .catch(this.handleError);
   }
 
-  public addReviewByLocationId(locationId: string, formData: Review):
-  Promise<Review> {
+  public addReviewByLocationId(locationId: string, formData: Review): Promise<Review> {
     const url: string = `${this.apiBaseUrl}/locations/${locationId}/reviews`;
-    return this.http
-      .post(url, formData)
-      .toPromise()
-      .then(response => response as any)
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': `Bearer ${this.storage.getItem('loc8r-token')}`
+      })
+    };
+    return lastValueFrom(this.http.post<Review>(url, formData, httpOptions))
       .catch(this.handleError);
   }
 
