@@ -45,18 +45,20 @@
           class="btn btn-primary float-end"
           *ngSwitchDefault>Log in to add review</a>
         <h2 class="card-title">Customer reviews</h2>
-        <div *ngFor="let review of location.reviews | mostRecentFirst" class="row review">
-           <div class="col-12 no-gutters review-header">
-             <app-rating-stars [rating]="review.rating">
-            </app-rating-stars>
-             <span class="reviewAuthor">{{ review.author }}</span>
-             <small class="reviewTimestamp">{{ review.createdOn | date : 'd MMMM
-                yyyy' }}</small>
+        <ng-container *ngIf="!formVisible">
+          <div *ngFor="let review of location.reviews | mostRecentFirst" class="row review">
+            <div class="col-12 no-gutters review-header">
+              <app-rating-stars [rating]="review.rating">
+              </app-rating-stars>
+              <span class="reviewAuthor">{{ review.author }}</span>
+              <small class="reviewTimestamp">{{ review.createdOn | date : 'd MMMM
+                  yyyy' }}</small>
+            </div>
+            <div class="col-12">
+              <p [innerHTML]="review.reviewText | htmlLineBreaks"></p>
+            </div>
           </div>
-          <div class="col-12">
-            <p [innerHTML]="review.reviewText | htmlLineBreaks"></p>
-          </div>
-        </div>
+        </ng-container>
         <div *ngIf="formVisible">
           <form (ngSubmit)="onReviewSubmit()">
             <hr>
